@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>36 July — 5 August 2024 | made by Farshid,F&amp;F</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg-deep: #071410;
+      --bg-mid: #0d261e;
+      --card: rgba(13, 38, 30, 0.9);
+      --border: rgba(52, 211, 153, 0.28);
+      --green: #10b981;
+      --red: #f42a41;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #a7f3d0;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(244, 42, 65, 0.25), transparent 38%),
+        radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.22), transparent 44%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 20, 16, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--red);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 900;
+      font-size: 1.02rem;
+      letter-spacing: 0.03em;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 3px var(--green);
+    }
+    .lang-switch {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .lang-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
+      color: #e2e8f0;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3.4rem 1.25rem 2.5rem;
+      text-align: center;
+    }
+    .date-pill {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(244, 42, 65, 0.22);
+      border: 1px solid rgba(244, 42, 65, 0.55);
+      color: #fecdd3;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+    h1 {
+      margin: 0 0 0.55rem;
+      font-size: clamp(2.1rem, 6vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #6ee7b7, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .credit {
+      display: inline-block;
+      margin: 0 auto 1.1rem;
+      padding: 0.32rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .hero-sub {
+      margin: 0 auto;
+      max-width: 630px;
+      color: #d1fae5;
+      font-size: 1.03rem;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 3.25rem;
+      display: grid;
+      gap: 1.65rem;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem 1.35rem;
+    }
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+      color: var(--gold);
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(110, 231, 183, 0.22);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+    .card {
+      background: rgba(7, 20, 16, 0.72);
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      border-left: 4px solid var(--red);
+      border-radius: 13px;
+      padding: 1.1rem 1.05rem;
+    }
+    .card-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green);
+      margin-bottom: 0.25rem;
+    }
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    footer {
+      text-align: center;
+      padding: 0 1.25rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    @media (max-width: 680px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="nav-title">36 July &bull; 5 August 2024</span>
+    </div>
+    <div class="lang-switch">
+      <button id="btn-en" class="lang-btn active" type="button">English</button>
+      <button id="btn-bn" class="lang-btn" type="button">বাংলা</button>
+    </div>
+  </nav>
+
+  <header>
+    <div class="date-pill" id="date-pill">Bangladesh Historical Milestone</div>
+    <h1 id="hero-title">5 August 2024 (36 July)</h1>
+    <div><span class="credit">made by Farshid,F&amp;F</span></div>
+    <p id="hero-sub" class="hero-sub">
+      A historical overview of Bangladesh's July–August 2024 Mass Uprising, culminating in the Long March to Dhaka on 5 August 2024.
+    </p>
+  </header>
+
+  <main>
+    <section>
+      <h2 id="timeline-heading">Key Timeline</h2>
+      <div id="timeline-grid" class="grid-2"></div>
+    </section>
+
+    <section>
+      <h2 id="meaning-heading">Why It Is Remembered as "36 July"</h2>
+      <div id="meaning-grid" class="grid-2"></div>
+    </section>
+  </main>
+
+  <footer id="footer-text">
+    5 August 2024 (36 July) Archive &bull; made by Farshid,F&amp;F
+  </footer>
+
+  <script>
+    const data = {
+      en: {
+        navTitle: "36 July • 5 August 2024",
+        datePill: "Bangladesh Historical Milestone",
+        heroTitle: "5 August 2024 (36 July)",
+        heroSub: "A historical overview of Bangladesh's July–August 2024 Mass Uprising, culminating in the Long March to Dhaka on 5 August 2024.",
+        timelineHeading: "Key Timeline",
+        meaningHeading: "Key Facts & Significance",
+        footer: "5 August 2024 (36 July) Archive • made by Farshid,F&F",
+        timeline: [
+          { tag: "July 2024", title: "Student Movement Begins", desc: "University and college students across Bangladesh organize peaceful demonstrations calling for quota reform." },
+          { tag: "Late July 2024", title: "Nationwide Solidarity", desc: "Citizens from all walks of life join students across Dhaka, Chattogram, Sylhet, Rajshahi, Khulna, and beyond." },
+          { tag: "5 August 2024 (36 July)", title: "Long March to Dhaka", desc: "Millions march toward central Dhaka, leading to the resignation and departure of Prime Minister Sheikh Hasina." },
+          { tag: "8 August 2024", title: "Interim Government Sworn In", desc: "Nobel laureate Prof. Muhammad Yunus takes oath as Chief Adviser to lead the interim administration." }
+        ],
+        meaning: [
+          { tag: "Symbolic Calendar", title: "Counting Past 31 July", desc: "Demonstrators symbolically continued counting July days—calling 1 August '32 July' up to 5 August as '36 July'." },
+          { tag: "Commemoration", title: "July Mass Uprising Day", desc: "5 August is observed in Bangladesh to remember the sacrifice of students and citizens during the 2024 uprising." }
+        ]
+      },
+      bn: {
+        navTitle: "৩৬ জুলাই • ৫ আগস্ট ২০২৪",
+        datePill: "বাংলাদেশের ঐতিহাসিক মাইলফলক",
+        heroTitle: "৫ আগস্ট ২০২৪ (৩৬ জুলাই)",
+        heroSub: "বাংলাদেশের ২০২৪ সালের জুলাই–আগস্ট গণঅভ্যুত্থান এবং ৫ আগস্টের ঐতিহাসিক 'মার্চ টু ঢাকা' কর্মসূচির সংক্ষিপ্ত বিবরণ।",
+        timelineHeading: "গুরুত্বপূর্ণ ঘটনাবলি",
+        meaningHeading: "মূল তথ্য ও তাৎপর্য",
+        footer: "৫ আগস্ট ২০২৪ (৩৬ জুলাই) তথ্যপঞ্জি • made by Farshid,F&F",
+        timeline: [
+          { tag: "জুলাই ২০২৪", title: "ছাত্র আন্দোলনের সূচনা", desc: "কোটা সংস্কারের দাবিতে দেশের বিশ্ববিদ্যালয় ও কলেজের শিক্ষার্থীরা শান্তিপূর্ণ আন্দোলন শুরু করেন।" },
+          { tag: "জুলাইয়ের শেষভাগ", title: "দেশব্যাপী গণজাগরণ", desc: "ঢাকা, চট্টগ্রাম, সিলেট, রাজশাহী, খুলনাসহ সারা দেশের সর্বস্তরের মানুষ শিক্ষার্থীদের সাথে একাত্মতা প্রকাশ করেন।" },
+          { tag: "৫ আগস্ট ২০২৪ (৩৬ জুলাই)", title: "লং মার্চ টু ঢাকা", desc: "লাখো মানুষের ঢাকামুখী পদযাত্রার মুখে প্রধানমন্ত্রী শেখ হাসিনা পদত্যাগ করে দেশ ত্যাগ করেন।" },
+          { tag: "৮ আগস্ট ২০২৪", title: "অন্তর্বর্তীকালীন সরকার গঠন", desc: "নোবেল বিজয়ী অধ্যাপক ড. মুহাম্মদ ইউনূস প্রধান উপদেষ্টা হিসেবে শপথ গ্রহণ করেন।" }
+        ],
+        meaning: [
+          { tag: "প্রতীকী ক্যালেন্ডার", title: "৩১ জুলাইয়ের পর গণনা", desc: "আন্দোলনকারীরা প্রতীকীভাবে জুলাই মাস গণনা চালিয়ে যান—১ আগস্টকে '৩২ জুলাই' এবং ৫ আগস্টকে '৩৬ জুলাই' হিসেবে অভিহিত করেন।" },
+          { tag: "স্মরণ", title: "জুলাই গণঅভ্যুত্থান দিবস", desc: "২০২৪ সালের গণঅভ্যুত্থানে শিক্ষার্থী ও নাগরিকদের আত্মত্যাগ স্মরণে ৫ আগস্ট বাংলাদেশে পালিত হয়।" }
+        ]
+      }
+    };
+
+    let lang = "en";
+    function render(next) {
+      lang = next;
+      const t = data[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("nav-title").textContent = t.navTitle;
+      document.getElementById("date-pill").textContent = t.datePill;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("timeline-heading").textContent = t.timelineHeading;
+      document.getElementById("meaning-heading").textContent = t.meaningHeading;
+      document.getElementById("footer-text").textContent = t.footer;
+
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-bn").classList.toggle("active", lang === "bn");
+
+      const tGrid = document.getElementById("timeline-grid");
+      tGrid.innerHTML = "";
+      t.timeline.forEach((item) => {
+        const el = document.createElement("article");
+        el.className = "card";
+        el.innerHTML = `<div class="card-tag">${item.tag}</div><h3>${item.title}</h3><p>${item.desc}</p>`;
+        tGrid.appendChild(el);
+      });
+
+      const mGrid = document.getElementById("meaning-grid");
+      mGrid.innerHTML = "";
+      t.meaning.forEach((item) => {
+        const el = document.createElement("article");
+        el.className = "card";
+        el.innerHTML = `<div class="card-tag">${item.tag}</div><h3>${item.title}</h3><p>${item.desc}</p>`;
+        mGrid.appendChild(el);
+      });
+    }
+
+    document.getElementById("btn-en").addEventListener("click", () => render("en"));
+    document.getElementById("btn-bn").addEventListener("click", () => render("bn"));
+    render("en");
+  </script>
+</body>
+</html>
